@@ -17,8 +17,7 @@ import { useUserInfoQuery } from "@/redux/features/auth.api";
 
 export default function Profile() {
   const { data } = useUserInfoQuery(undefined);
-  const { name, email, role, isApproved, isBlocked, wallet, createdAt } =
-    data.data || {};
+  const { name, email, role, createdAt } = data.data || {};
 
   const accountDate = new Date(createdAt).toLocaleString("en-US", {
     month: "long",

@@ -65,7 +65,7 @@ export function RegisterForm({
       const res = await register(userInfo).unwrap();
       console.log(res);
       toast.success("User created successfully");
-      // navigate("/verify");
+      navigate("/");
     } catch (error) {
       console.error(error);
     }

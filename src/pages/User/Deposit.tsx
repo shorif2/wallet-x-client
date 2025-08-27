@@ -11,7 +11,7 @@ const Deposit = () => {
 
   const currentBalance = userInfo?.data?.wallet?.balance || 0;
   const minDeposit = 10;
-  const handleAmountChange = (e) => {
+  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     if (value === "" || /^\d*\.?\d*$/.test(value)) {
       setAmount(value);
@@ -25,7 +25,7 @@ const Deposit = () => {
 
     try {
       setIsProcessing(true);
-      const res = await addMoney({ amount: Number(amount) }).unwrap();
+      await addMoney({ amount: Number(amount) }).unwrap();
       setIsProcessing(false);
       alert("Deposital request submitted successfully!");
       setAmount("");

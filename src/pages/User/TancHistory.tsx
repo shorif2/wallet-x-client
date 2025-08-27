@@ -27,7 +27,7 @@ const TancHistory = () => {
         </TableHeader>
 
         <TableBody className="">
-          {data?.data.map((trnc) => (
+          {data?.data.map((trnc: any) => (
             <TancHistoryTable trnc={trnc} />
           ))}
         </TableBody>

@@ -13,7 +13,7 @@ const SendMoney = () => {
   const currentBalance = userInfo?.data?.wallet?.balance || 0;
   const minSendMoney = 10;
 
-  const handleAmountChange = (e: string) => {
+  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     if (value === "" || /^\d*\.?\d*$/.test(value)) {
       setAmount(value);
@@ -28,7 +28,7 @@ const SendMoney = () => {
     if (!isValidAmount || !amount) return;
 
     setIsProcessing(true);
-    const res = await sendMoney({
+    await sendMoney({
       amount: Number(amount),
       note,
       recieverWallet: wallet,

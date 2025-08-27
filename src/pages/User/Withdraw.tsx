@@ -20,7 +20,7 @@ const Withdraw = () => {
     { id: "card", name: "Debit Card", icon: "💳" },
   ];
 
-  const handleAmountChange = (e: string) => {
+  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     if (value === "" || /^\d*\.?\d*$/.test(value)) {
       setAmount(value);
@@ -35,7 +35,7 @@ const Withdraw = () => {
     if (!isValidAmount || !amount) return;
 
     setIsProcessing(true);
-    const res = await withdrawMoney({ amount: Number(amount), note }).unwrap();
+    await withdrawMoney({ amount: Number(amount), note }).unwrap();
 
     setIsProcessing(false);
     setAmount("");

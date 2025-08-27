@@ -36,7 +36,7 @@ export function LoginForm({
         toast.success("Logged in successfully");
         navigate("/");
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
 
       if (err.data.message === "Password does not match") {

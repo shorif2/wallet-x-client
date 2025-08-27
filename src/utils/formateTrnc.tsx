@@ -6,7 +6,11 @@ import {
   Send,
 } from "lucide-react";
 
-export const getTransactionIcon = (type, trncEmail, userEmail) => {
+export const getTransactionIcon = (
+  type: any,
+  trncEmail: any,
+  userEmail: any
+) => {
   switch (type) {
     case "deposit":
       return <ArrowDownLeft className="w-5 h-5 text-green-500" />;
@@ -29,7 +33,7 @@ export const getTransactionIcon = (type, trncEmail, userEmail) => {
   }
 };
 
-export const formatCurrency = (amount) => {
+export const formatCurrency = (amount: number) => {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "BDT",
@@ -39,7 +43,11 @@ export const formatCurrency = (amount) => {
     .replace("BDT", "৳");
 };
 
-export const formatRecipient = (recipent, trncEmail, userEmail) => {
+export const formatRecipient = (
+  recipent: any,
+  trncEmail: any,
+  userEmail: any
+) => {
   console.log(trncEmail, userEmail);
   switch (recipent) {
     case "add":
@@ -63,7 +71,7 @@ export const formatRecipient = (recipent, trncEmail, userEmail) => {
   }
 };
 
-export const formateDate = (data) => {
+export const formateDate = (data: string | number | Date) => {
   const date = new Date(data);
   const time = date.toLocaleString("en-US", {
     hour: "numeric",

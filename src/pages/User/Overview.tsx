@@ -1,32 +1,5 @@
-import React, { useState, useEffect } from "react";
-import {
-  Wallet,
-  Send,
-  Download,
-  Upload,
-  User,
-  History,
-  Search,
-  Filter,
-  ChevronLeft,
-  ChevronRight,
-  Eye,
-  EyeOff,
-  Plus,
-  Minus,
-  ArrowUpRight,
-  ArrowDownLeft,
-  Calendar,
-  Phone,
-  Mail,
-  Settings,
-  Check,
-  X,
-  PlusIcon,
-  PlusCircleIcon,
-  PieChart,
-  Wallet2,
-} from "lucide-react";
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { Wallet } from "lucide-react";
 import CalenderView from "@/components/modules/User/CalenderView";
 import PieCharts from "@/components/modules/User/PieCharts";
 import { useMyTransactionHistoryQuery } from "@/redux/features/transaction.api";
@@ -40,17 +13,8 @@ import { useUserInfoQuery } from "@/redux/features/auth.api";
 import Barcharts from "@/components/modules/User/Barcharts";
 
 const Overview = () => {
-  // User state
-  const [user, setUser] = useState({
-    name: "John Doe",
-    phone: "+880123456789",
-    email: "john.doe@example.com",
-    balance: 15750.5,
-  });
   const { data: userInfo } = useUserInfoQuery(undefined);
   const { data } = useMyTransactionHistoryQuery(undefined);
-
-  const [balanceVisible, setBalanceVisible] = useState(true);
 
   return (
     <div className="flex-1 grid grid-cols-4 grid-rows-[auto_auto_1fr] gap-6">
@@ -66,9 +30,7 @@ const Overview = () => {
           </div>
         </div>
         <div className="text-3xl font-bold">
-          {balanceVisible
-            ? formatCurrency(userInfo?.data?.wallet?.balance)
-            : "৳ ****"}
+          {formatCurrency(userInfo?.data?.wallet?.balance)}
         </div>
       </div>
 
@@ -76,9 +38,7 @@ const Overview = () => {
       <div className="bg-white p-6 border border-gray-100 rounded-2xl">
         <h2 className="text-lg font-medium opacity-90">Last Transactions</h2>
         <div className="text-3xl font-bold">
-          {balanceVisible
-            ? formatCurrency(userInfo?.data?.wallet?.balance)
-            : "৳ ****"}
+          {formatCurrency(userInfo?.data?.wallet?.balance)}
         </div>
       </div>
 
@@ -92,7 +52,7 @@ const Overview = () => {
       <div className="bg-white p-6 border border-gray-100 rounded-2xl">
         <h2 className="text-lg font-medium opacity-90">Wallet Balance</h2>
         <div className="text-3xl font-bold">
-          {balanceVisible ? formatCurrency(user.balance) : "৳ ****"}
+          {formatCurrency(userInfo?.data?.wallet?.balance)}
         </div>
       </div>
 
@@ -112,7 +72,7 @@ const Overview = () => {
           Recent Transactions
         </h3>
         <div className="space-y-3">
-          {data?.data?.slice(0, 3).map((transaction) => (
+          {data?.data?.slice(0, 3).map((transaction: any) => (
             <div
               key={transaction?._id}
               className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50"
